@@ -34,18 +34,18 @@ export const signAuthTokens = (payload: AuthUserPayload) => {
   const accessKey = process.env.ACCESS_KEY ?? "";
   const refreshKey = process.env.REFRESH_KEY ?? "";
 
-  const accessExpiresIn = (process.env.ACCESS_EXP || "15m") as SignOptions["expiresIn"];
-  const refreshExpiresIn = (process.env.REFRESH_EXP || "7d") as SignOptions["expiresIn"];
+  const accessExpiresIn = (process.env.ACCESS_EXPIRES_IN || "15m") as SignOptions["expiresIn"];
+  const refreshExpiresIn = (process.env.REFRESH_EXPIRES_IN || "7d") as SignOptions["expiresIn"];
 
   const accessToken = jwt.sign(payload, accessKey, { expiresIn: accessExpiresIn });
   const refreshToken = jwt.sign(
-    { id: payload._id, password: (payload as { password?: string }).password },
+    { id: payload._id},
     refreshKey,
     { expiresIn: refreshExpiresIn }
   );
 
-  const accessMaxAge = parseExpiryMs(process.env.ACCESS_EXP, 15 * 60 * 1000);
-  const refreshMaxAge = parseExpiryMs(process.env.REFRESH_EXP, 7 * 24 * 60 * 60 * 1000);
+  const accessMaxAge = parseExpiryMs(process.env.ACCESS_EXPIRES_IN, 15 * 60 * 1000);
+  const refreshMaxAge = parseExpiryMs(process.env.REFRESH_EXPIRES_IN, 7 * 24 * 60 * 60 * 1000);
 
   return { accessToken, refreshToken, accessMaxAge, refreshMaxAge };
 };
